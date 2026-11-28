@@ -1,0 +1,12 @@
+{
+  "study": "cnn-generalization-20261126",
+  "months": ["2025-09", "2025-11", "2025-10"],
+  "positions": {"train": 2500000, "validation": 100000, "test": 100000},
+  "seed": 42,
+  "training": {"control_epochs": 15, "candidate_epochs": 40, "minimum_epochs": 10, "patience": 6, "train_audit_positions": 25000, "gradient_clip": 1.0, "checkpoint_steps": 1000},
+  "candidate": {"batch_size": 256, "learning_rate": 0.0003, "weight_decay": 0.0001, "dropout": 0.1, "channels": 64, "blocks": 4, "schedule_patience": 2, "schedule_factor": 0.5, "minimum_learning_rate": 0.000001},
+  "control": {"batch_size": 64, "learning_rate": 0.0001},
+  "selection": ["legal_top1", "negative_legal_cross_entropy", "earlier_epoch"],
+  "runtime": {"torch": "2.3.1", "numpy": "1.26.4", "chess": "1.10.0"},
+  "budget": {"cap_cad": 10, "operating_cad": 8, "contingency_cad": 2, "setup_cad": 0.5, "control_cad": 1.5, "candidate_cad": 5, "evaluation_storage_transfer_cad": 1, "inclusive_cad_per_usd_bound": 2, "project_ceiling_cad": 50, "project_operating_ceiling_cad": 40}
+}

@@ -22,6 +22,7 @@ export type ComparisonResult = {
   terminal: string | null;
   search: SearchAssessment | null;
   policy?: {
+    probability_scope?: string;
     root_rankings: { move: string; probability: number }[];
     elapsed_ms: number;
   };
@@ -266,6 +267,13 @@ export function PositionComparison({
                   ? "This network predicts legal moves and has no position-value head or search. Stockfish provides a separate position assessment."
                   : `Position evaluation is ${modelName}’s own board assessment. After search adds looking ahead through possible moves. Both rows use the same Stockfish searched reference.`}
               </p>
+              {result.policy?.probability_scope ===
+                "represented-legal-moves" && (
+                <p className="micro">
+                  Probabilities normalize over represented legal moves; they are
+                  model preferences, not calibrated human-choice probabilities.
+                </p>
+              )}
               {result.policy && (
                 <ol aria-label="Current-position predicted legal moves">
                   {result.policy.root_rankings.slice(0, 5).map((row) => (

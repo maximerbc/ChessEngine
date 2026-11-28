@@ -94,7 +94,10 @@ export function ResearchIndex({
               <p>{approach.description}</p>
               <p>
                 {matches
-                  ? approach.evidence
+                  ? approach.id === "elite-policy" &&
+                    study?.id !== "cnn-generalization-20261126"
+                    ? "Historical 13-plane CNN: 800,000 training positions, fixed seed 42 selected epoch 8. This study belongs to the earlier checkpoint."
+                    : approach.evidence
                   : "Evidence unavailable for this version"}
               </p>
               {identity && <p className="micro">{identity.representative}</p>}

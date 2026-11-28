@@ -129,7 +129,9 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
         ? "The engine is busy. Try again in a moment."
         : typeof text.detail === "string"
           ? text.detail
-          : "The position could not be analyzed.",
+          : text.detail?.code === "policy_vocabulary_miss"
+            ? text.detail.message
+            : "The position could not be analyzed.",
     );
   }
   return response.json();
@@ -1136,7 +1138,9 @@ export default function App() {
                 )}
                 <p className="micro">
                   {analysis?.strategy === "direct-policy-v1"
-                    ? "These probabilities rank legal human-move predictions. They are not winning chances or position evaluations."
+                    ? analysis.probability_scope === "represented-legal-moves"
+                      ? "Probabilities normalize over represented legal moves. They are model preferences, not calibrated human-choice probabilities or winning chances."
+                      : "These probabilities rank legal human-move predictions. They are not winning chances or position evaluations."
                     : "From the engine’s perspective before its last move. Not a win probability."}
                 </p>
                 {analysis?.strategy === "direct-policy-v1" && (

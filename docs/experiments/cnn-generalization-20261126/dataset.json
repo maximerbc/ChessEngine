@@ -1,0 +1,140 @@
+{
+  "config": {
+    "budget": {
+      "candidate_cad": 5,
+      "cap_cad": 10,
+      "contingency_cad": 2,
+      "control_cad": 1.5,
+      "evaluation_storage_transfer_cad": 1,
+      "inclusive_cad_per_usd_bound": 2,
+      "operating_cad": 8,
+      "project_ceiling_cad": 50,
+      "project_operating_ceiling_cad": 40,
+      "setup_cad": 0.5
+    },
+    "candidate": {
+      "batch_size": 256,
+      "blocks": 4,
+      "channels": 64,
+      "dropout": 0.1,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "schedule_factor": 0.5,
+      "schedule_patience": 2,
+      "weight_decay": 0.0001
+    },
+    "control": {
+      "batch_size": 64,
+      "learning_rate": 0.0001
+    },
+    "months": [
+      "2025-09",
+      "2025-11",
+      "2025-10"
+    ],
+    "positions": {
+      "test": 100000,
+      "train": 2500000,
+      "validation": 100000
+    },
+    "runtime": {
+      "chess": "1.10.0",
+      "numpy": "1.26.4",
+      "torch": "2.3.1"
+    },
+    "seed": 42,
+    "selection": [
+      "legal_top1",
+      "negative_legal_cross_entropy",
+      "earlier_epoch"
+    ],
+    "study": "cnn-generalization-20261126",
+    "training": {
+      "candidate_epochs": 40,
+      "checkpoint_steps": 1000,
+      "control_epochs": 15,
+      "gradient_clip": 1.0,
+      "minimum_epochs": 10,
+      "patience": 6,
+      "train_audit_positions": 25000
+    }
+  },
+  "exclusions_sha256": "ca9fd356817aa2c1053d82c4493970a1aaae838c8d06b0bc918c4b72011b5fde",
+  "files": {
+    "candidate-vocabulary.json": "a38e4254f6fbfecd3dc12c8281045abbaa58606d668cf0b8e3d81cbc2849769d",
+    "control-vocabulary.json": "097de2512c9e11251be2782de09bf927baa66a68c618297cb652dee4577fdeb5",
+    "test-absolute.npy": "423604f8705346ebfbeaf6ef3788071ef938cdc55175af1b5f6ce82fac41d8b4",
+    "test-games.jsonl": "3c46f7a79d8ae101df064547cbd382c0551e9e9da601d0b9a74b159e0f3d2572",
+    "test-legal.bin": "2a77c0002bb7336b560c12439f8c06dedfe4330df1b72af415af7b823a866c9b",
+    "test-offsets.npy": "cd9f759503aac34da1d66fd42e4058fc91f512b44808d9818af6f57eeb8466e1",
+    "test-records.jsonl": "122e09746d719736692a90e28a6b4eea36371bc51d2d89798fc1ddbbf5d3a343",
+    "test-relative.npy": "1cc35c667175ef11a6cd1d4131c372e96e0b6e47cf26edc9ea14b0cf78b87d25",
+    "test-state.npy": "677a77096370060bb22c3cf640368d457f8b58f15b1322715dc7f4646757de05",
+    "test-target.npy": "22d99b39bed958e16ef68be1e44a145bfb67091c4fff378f9d21480f5fda444f",
+    "train-absolute.npy": "65c36f5aedc65b019575c7a55f9d9de6e678b11ca35ee0b688dc686ccf688620",
+    "train-games.jsonl": "b53a959f24938df47d21f3d7644d5b81687060e4496911a86b487d069002b67a",
+    "train-legal.bin": "e0ba7186c20c569c8dcd35c76201d7186fc4b6c54cf56d73207640b3929471c1",
+    "train-offsets.npy": "6aa4be33c5b8d0754b610b8e4b5ee08f33228c3b40f18e6db2633d03f84d81e6",
+    "train-records.jsonl": "2c90ef8e117574e602fc24aa9c269450598f85ebdd054762606954788c84e029",
+    "train-relative.npy": "0485739e97855c05e9758bab6ea234ff1e60f8a27929dc6a4a7845fa833a174b",
+    "train-state.npy": "5a9a0c3df52bed6c8985b81f4428d6256f5348049a781dfda515ddb2586d0507",
+    "train-target.npy": "af23a40c801c795e968a644cd232b6ebb0f8a230c99fc16ac0287156c3d82a80",
+    "validation-absolute.npy": "a8a276834de323d73ba6c70bc4b989406531bda8278a1c9fff6d00df1502aa2d",
+    "validation-games.jsonl": "332de229f82ff8019abbf6d60cbe14c85c24d3f5b422369032f7cb92e57e05c3",
+    "validation-legal.bin": "ba65d772129cc852b6da4709de0b41a5c7bec338723db37370c2d03ed4a40553",
+    "validation-offsets.npy": "3d279619944233afa5b22915969ce261a6c1f9ce13bbe37547eb66ced59694de",
+    "validation-records.jsonl": "96eddbd933d1acbc6debf96296d0edb20ee2bdd46fcf51efc3cfc31daad241bf",
+    "validation-relative.npy": "e88b41e93e973994db6545d0d158f014b7f716297ad2022226d0d0d18f64c4fe",
+    "validation-state.npy": "f65f5a62fad4d5354dec9d8316c03c136575f7bf64cd8769b1adbc439ec99918",
+    "validation-target.npy": "42cb48ef74e8b6016b47d2e9b250b3d4639f5062895ef0eefeab47d1567438f0"
+  },
+  "format": "human-residual-data-v1",
+  "previous_dataset_sha256": "4fbee8b8fb72ad4de5f65f1b1b289c4169bbd2b7c82c58109de4c1e2ab278083",
+  "rejected": {
+    "duplicate_position": 484356,
+    "game_excluded": 4550,
+    "reference_seen_position": 34694,
+    "reserved_position": 121868
+  },
+  "seconds": 2578.72239620809,
+  "sources": {
+    "2025-09": {
+      "sha256": "81e554084af620c1b5822b7d776f4f06b4dee5a50c68727df912329af2a51b48",
+      "url": "https://database.nikonoel.fr/lichess_elite_2025-09.zip"
+    },
+    "2025-10": {
+      "sha256": "b1679464608a8fdc1185fdc52a5cce1de454330d73d346bf734ded70461a7cf9",
+      "url": "https://database.nikonoel.fr/lichess_elite_2025-10.zip"
+    },
+    "2025-11": {
+      "sha256": "1ffa577aa0a1352fa04c9a890a6706049a3a79edc52810b136758d1e2a1a2eab",
+      "url": "https://database.nikonoel.fr/lichess_elite_2025-11.zip"
+    }
+  },
+  "splits": {
+    "test": {
+      "legal_entries": 2888419,
+      "months": {
+        "2025-10": 100000
+      },
+      "positions": 100000
+    },
+    "train": {
+      "legal_entries": 73328751,
+      "months": {
+        "2025-09": 1250000,
+        "2025-11": 1250000
+      },
+      "positions": 2500000
+    },
+    "validation": {
+      "legal_entries": 2923005,
+      "months": {
+        "2025-09": 50000,
+        "2025-11": 50000
+      },
+      "positions": 100000
+    }
+  },
+  "study": "cnn-generalization-20261126"
+}

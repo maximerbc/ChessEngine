@@ -696,7 +696,7 @@
       "strength_status": "not-established",
       "group": "Move prediction",
       "description": "CNN learns moves played in elite human games and chooses a legal move directly, without search or a position-value head.",
-      "source": "artifacts/models/elite-policy.npz",
+      "source": "artifacts/research/cnn-release-v7/elite-policy.npz",
       "source_root": "elite",
       "input_sha256": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
       "source_sha256": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
@@ -705,7 +705,7 @@
         "input_sha256": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
         "selection": "Previously selected validation checkpoint; fixed representative seed 42"
       },
-      "gate_source": "artifacts/models/elite-policy-gate.json",
+      "gate_source": "artifacts/research/cnn-release-v7/elite-policy-gate.json",
       "checkpoint_schema": "elite-human-cnn-v1",
       "export_sha256": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
       "gate_input_sha256": "675a750fac78eb714717b06c8caf1446d855d386c50dbba9d3adc9806d8a814e"

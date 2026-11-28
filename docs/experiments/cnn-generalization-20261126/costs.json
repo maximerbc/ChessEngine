@@ -1,0 +1,18 @@
+{
+  "cap_cad": 10,
+  "posted_original_pod_usd": 3.8863897579722106,
+  "posted_volume_usd": 0.03791666531469673,
+  "posted_total_usd": 3.9243064232869074,
+  "retrieval_gpu_allowance_usd": 0.2225,
+  "failed_cpu_allowance_usd": 0.03,
+  "pending_storage_rounding_allowance_usd": 0.02,
+  "inclusive_cad_per_usd_bound": 2,
+  "conservative_inclusive_cad": 8.4,
+  "original_gpu_rental_hours_inferred": 4.353205302960417,
+  "training_seconds": 1385.4431189429015,
+  "training_completed_unix": 1795752549.4535453,
+  "original_pod_created_unix": 1795750873.334,
+  "post_training_idle_hours_inferred": 3.8876165403989367,
+  "note": "Posted USD charges plus conservative recovery/storage allowances; not a final CAD invoice. Original Pod stayed allocated after training until the watchdog deadline. No further training was run. A CPU recovery mount failed; the original host had no free GPU; a fresh same-data-center GPU Pod retrieved the outputs. All campaign Pods and its volume were deleted after verified local backup.",
+  "cleanup_readback_404": true
+}

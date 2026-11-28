@@ -93,6 +93,9 @@ def completed(config, groups, root):
     if manifest.get('release_version') == 6:
         from .demo_models import load_catalogue
         load_catalogue(manifest, Path('artifacts/models'))
+    if manifest.get('release_version') in {7, 9}:
+        from .release_lineup import load_three_approaches
+        load_three_approaches(manifest, Path('artifacts/models'))
     for row in manifest["models"]:
         path = Path("artifacts/models") / row["file"]
         if digest(path) != row["sha256"]:
@@ -101,8 +104,11 @@ def completed(config, groups, root):
             if (Path('web/public/models') / row['file']).exists():
                 raise ValueError('Private experimental checkpoint is publicly exposed')
         elif row.get('kind') == 'human-move-policy':
-            from .elite_policy import NumpyElitePolicy, validate_release
-            validate_release(row, NumpyElitePolicy(path), path.parent)
+            if manifest.get('release_version') not in {7, 9}:
+                from .elite_policy import NumpyElitePolicy, validate_release
+                validate_release(row, NumpyElitePolicy(path), path.parent)
+            if (Path('web/public/models') / row['file']).exists():
+                raise ValueError('Policy checkpoint must not be served as a static download')
         elif digest(Path("web/public/models") / row["file"]) != row["sha256"]:
             raise ValueError("Released model mismatch")
     return dict(

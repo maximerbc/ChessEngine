@@ -87,6 +87,10 @@ GROUPS = [
 ]
 
 EXTRA_STUDIES = [
+    ('cnn-generalization-20261126', 'cnn-generalization-20261126', 'Residual CNN move prediction', 'Completed one-seed study', 'improvement',
+     'Can validation selection, better inputs and a compact residual CNN improve move agreement?',
+     '39.40% top-1, 66.47% top-3 and 78.20% top-5 agreement on 100,000 fresh positions. The reference reproduction reached 26.11% top-1 on the same positions. Human-move agreement is not playing strength.',
+     ['index.html','evidence.json','curves.svg','protocol.md'], 'moves'),
     ('supervised-variants', 'supervised-variants', 'Earlier supervised configurations', 'Archived supervised catalogue', 'diagnostic',
      'How do data coverage, representation, regularization and averaging affect the evaluator?',
      'Previously selected seed-42 configurations and their evidence are preserved for research. They are no longer separate playable opponents; agreement metrics do not establish playing strength.',
@@ -120,12 +124,14 @@ def organize(rows, models):
             row['group'] = 'evolution'
         elif row['id'] == 'move-ranking':
             row['group'] = 'moves'
+    policy_study = next((row['id'] for row in rows if row.get('checkpoint_ids',{}).get('elite-policy') == models.get('elite-policy') and models.get('elite-policy')), None)
+    residual = policy_study == 'cnn-generalization-20261126'
     return [
         dict(id='handcrafted', study_id=None, checkpoint_id='handcrafted-v1', representative='Existing handcrafted baseline; no training.'),
         dict(id='supervised-1m', study_id='gpu-value', checkpoint_id=models.get('supervised-1m', ''),
              representative='Playable checkpoint: seed 42. Validation MSE above is the three-seed mean, not the checkpoint’s individual score.'),
-        dict(id='elite-policy', study_id='elite-pytorch-baseline-20261124', checkpoint_id=models.get('elite-policy', ''),
-             representative='Playable checkpoint: fixed seed 42, selected epoch 8 using validation cross-entropy.'),
+        dict(id='elite-policy', study_id=policy_study, checkpoint_id=models.get('elite-policy', ''),
+             representative='Playable residual checkpoint: seed 42, epoch 18 selected on validation; fresh final agreement 39.40% top-1.' if residual else 'Historical CNN checkpoint: fixed seed 42, selected epoch 8 using validation cross-entropy.'),
     ]
 
 
@@ -320,6 +326,8 @@ def publish(destination="web/public/research"):
                 raise ValueError(f'Missing allowlisted report asset: {path}')
             if name.endswith('.html'):
                 document = path.read_text()
+                if slug == 'elite-policy' and models.get('elite-policy') != read_json(source/'evidence.json')['gate']['checkpoint_sha256']:
+                    document = document.replace('<h1>', '<p><strong>Historical CNN study.</strong> The current playable residual predictor has <a href="/research?study=cnn-generalization-20261126">separate checkpoint-matched evidence</a>.</p><h1>', 1)
                 if slug == 'supervised-variants':
                     document = document.replace('<h1>', '<p><strong>Archived catalogue.</strong> These checkpoints are retained for research; the current three playable approaches are described in <a href="/research">Research</a>.</p><h1>', 1)
                 (target / name).write_text(sanitize(document, set(names)))
@@ -332,11 +340,13 @@ def publish(destination="web/public/research"):
         if slug == 'elite-policy':
             # Evidence identity comes from the completed audit, never the active manifest.
             checkpoint_ids = {'elite-policy': read_json(source / 'evidence.json')['gate']['checkpoint_sha256']}
+        elif slug == 'cnn-generalization-20261126':
+            checkpoint_ids = {'elite-policy': read_json(source/'evidence.json')['final']['winner_checkpoint_sha256']}
         if slug == 'supervised-variants':
             checkpoint_ids = {row['id']: row['sha256'] for row in read_json('artifacts/research/catalogue-release-v6.json')['models']}
         rows.append(dict(id=study_id, title=title, level=level, result=result, question=question,
                          takeaway=takeaway, report=f'/research/{slug}/index.html', group=group,
-                         availability='experimental playable' if slug == 'elite-policy' and 'elite-policy' in models else 'research only',
+                         availability='experimental playable' if slug in {'elite-policy','cnn-generalization-20261126'} and checkpoint_ids.get('elite-policy') == models.get('elite-policy') else 'research only',
                          checkpoint_ids=checkpoint_ids, source_evidence_sha256=digest(source / names[1])))
     # Retain the old report URL without creating a duplicate study card.
     source = Path('docs/experiments/stockfish-move-policy')

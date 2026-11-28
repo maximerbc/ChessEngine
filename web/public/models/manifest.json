@@ -30,26 +30,25 @@
     },
     {
       "architecture": {
-        "channels": [
-          64,
-          128
-        ],
-        "classes": 4208,
-        "encoder": "absolute-13-legal-destinations-v1",
-        "format": "elite-human-cnn-v1",
+        "format": "human-residual-policy-v1",
+        "encoder": "relative-history-21-v1",
+        "channels": 64,
+        "blocks": 4,
+        "head_channels": 16,
         "hidden": 256,
-        "label_source": "human-played-move",
-        "reference_commit": "97238ead1892adca5e8626c568cd8129d5993ee9",
-        "vocabulary_sha256": "c0b95687c52b254870ed521fd0659e72a36567b707c818a06c5b64b0d1e661ab"
+        "classes": 1858,
+        "vocabulary_sha256": "7e2201b2056f59019f67340ba5e343d46eeaf96eed1c4aac74cd9c6e6e7cde3a",
+        "kind": "human-move-policy",
+        "label_source": "human-played-move"
       },
-      "authorization_id": "user-20261124-elite-play",
-      "dataset_sha256": "093938622f8d8903020ee4afc25c23d787bd5f47607bc479f3f2eeec4d558d49",
-      "documentation_path": "/research?study=elite-pytorch-baseline-20261124",
-      "evidence_id": "elite-pytorch-baseline-20261124",
+      "authorization_id": "user-20261128-improved-cnn-playable-replacement",
+      "dataset_sha256": "df76949641ffe15ef10b83920a32bac02538cda8584b32f8d8e2f748fb181c5e",
+      "documentation_path": "/research?study=cnn-generalization-20261126",
+      "evidence_id": "cnn-generalization-20261126",
       "experimental": true,
       "file": "elite-policy.npz",
       "gate_file": "elite-policy-gate.json",
-      "gate_sha256": "675a750fac78eb714717b06c8caf1446d855d386c50dbba9d3adc9806d8a814e",
+      "gate_sha256": "8160bb30f75361a49ed341163c6751957ed1288073ed50af261f87d255ba52db",
       "id": "elite-policy",
       "kind": "human-move-policy",
       "name": "Direct-Move CNN",
@@ -58,11 +57,11 @@
       "search": {
         "strategy": "direct-policy-v1"
       },
-      "sha256": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
+      "sha256": "152e473119eeb5a0a1ea71aa9d12b13a8372d09b0b3ab196e34982fd950693c1",
       "strength_status": "not-established"
     }
   ],
-  "release_version": 7,
+  "release_version": 9,
   "required_model_ids": [
     "supervised-1m",
     "elite-policy"

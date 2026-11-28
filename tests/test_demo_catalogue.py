@@ -25,6 +25,20 @@ DIRECTORY = Path('artifacts/models')
 MANIFEST = json.loads(Path('artifacts/research/catalogue-release-v6.json').read_text())
 
 
+@pytest.fixture(scope='module', autouse=True)
+def historical_directory(tmp_path_factory):
+    global DIRECTORY
+    original = DIRECTORY
+    directory = tmp_path_factory.mktemp('v6-artifacts') / 'models'
+    shutil.copytree(original, directory)
+    archive = Path('artifacts/research/cnn-release-v7')
+    for name in ['elite-policy.npz', 'elite-policy-gate.json']:
+        shutil.copy2(archive / name, directory / name)
+    DIRECTORY = directory
+    yield directory
+    DIRECTORY = original
+
+
 @pytest.fixture(scope='module')
 def catalogue():
     return load_catalogue(MANIFEST, DIRECTORY)

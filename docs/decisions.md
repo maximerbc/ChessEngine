@@ -368,3 +368,6 @@ Research presents the three active methods first, then four collapsed experiment
 Main introduced a broader v6 supervised catalogue while the three-approach release was being prepared. The three-approach release now uses v7, retaining its exact checkpoint identities, augmented default and direct-human-CNN gate. Main’s v6 declaration is archived in `artifacts/research/catalogue-release-v6.json`; its loader, provenance, private artifacts, training safeguards and numerical checks remain supported by explicit historical fixtures. The approved three-opponent product supersedes the catalogue’s public selection.
 
 Earlier supervised-variant reports remain in the position-evaluation archive. The old Stockfish study permalink aliases its comprehensive dated entry, preserving both report URLs without duplicate cards. No studies are rerun or promoted by this merge.
+
+## 2026-11-28 — Public repository and residual CNN replacement
+The owner confirmed that they intentionally made the repository public and authorized publishing the completed residual CNN weights and report, pushing the replacement branch and opening a PR for their manual merge. Manifest v9 replaces only the CNN slot; Augmented Supervised remains the default. The prior playable v7 checkpoint and historical evidence are archived. No further training, spending, deployment or automatic merge is implied.

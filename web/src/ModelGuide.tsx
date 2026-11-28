@@ -65,6 +65,7 @@ export type Catalog = {
   >;
 };
 export type GuideAnalysis = {
+  probability_scope?: string;
   root_rankings?: { move: string; probability: number }[];
   explanation?: {
     raw_value: number | null;
@@ -226,8 +227,10 @@ export function ModelGuide({
             <div className="live-explanation">
               <p>
                 Last analysis:{" "}
-                <strong>{analysis.explanation.raw_value?.toFixed(3) ?? "Unavailable"}</strong>,
-                from {analysis.explanation.side_to_move}’s perspective.
+                <strong>
+                  {analysis.explanation.raw_value?.toFixed(3) ?? "Unavailable"}
+                </strong>
+                , from {analysis.explanation.side_to_move}’s perspective.
               </p>
               {analysis.explanation.handcrafted && (
                 <p>

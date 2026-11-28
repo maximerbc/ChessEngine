@@ -1,0 +1,23 @@
+{
+  "blocked_games": 0,
+  "dataset_sha256": "df76949641ffe15ef10b83920a32bac02538cda8584b32f8d8e2f748fb181c5e",
+  "independent_history_samples": 6000,
+  "passed": true,
+  "reference_heldout_overlap": 0,
+  "reserved_overlap": 0,
+  "sources": {
+    "2025-09": {
+      "sha256": "81e554084af620c1b5822b7d776f4f06b4dee5a50c68727df912329af2a51b48",
+      "url": "https://database.nikonoel.fr/lichess_elite_2025-09.zip"
+    },
+    "2025-10": {
+      "sha256": "b1679464608a8fdc1185fdc52a5cce1de454330d73d346bf734ded70461a7cf9",
+      "url": "https://database.nikonoel.fr/lichess_elite_2025-10.zip"
+    },
+    "2025-11": {
+      "sha256": "1ffa577aa0a1352fa04c9a890a6706049a3a79edc52810b136758d1e2a1a2eab",
+      "url": "https://database.nikonoel.fr/lichess_elite_2025-11.zip"
+    }
+  },
+  "training_observed_move_ids": 1902
+}

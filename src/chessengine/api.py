@@ -20,6 +20,7 @@ from .gpu.release import validate_entry
 from .gpu.protocol import MODEL_IDS, LEGACY_SHA
 from .demo_models import load_catalogue, MODEL_IDS as CATALOGUE_IDS
 from .release_lineup import load_three_approaches
+from .cnn_release import VocabularyMiss
 
 
 class PositionRequest(BaseModel):
@@ -59,7 +60,7 @@ def create_app(manifest_path=None, comparison_settings=None):
     manifest = {}
     if manifest_path.exists():
         manifest = read_json(manifest_path)
-        if manifest.get('release_version') == 7:
+        if manifest.get('release_version') in {7, 9}:
             models.update(load_three_approaches(manifest, manifest_path.parent))
             default_model = manifest['default']
         elif manifest.get('release_version') == 6:
@@ -162,7 +163,7 @@ def create_app(manifest_path=None, comparison_settings=None):
             default_model = manifest.get("default", default_model)
             if default_model not in models:
                 raise ValueError("Default model is missing")
-    if require_models and not ({'supervised-1m'} if manifest.get('release_version') == 7 else {'supervised'}).issubset(models):
+    if require_models and not ({'supervised-1m'} if manifest.get('release_version') in {7, 9} else {'supervised'}).issubset(models):
         raise ValueError('Production requires supervised model')
     for model in models.values():
         policy = model.get('strategy') == ELITE_STRATEGY
@@ -195,7 +196,7 @@ def create_app(manifest_path=None, comparison_settings=None):
         }
 
     def request_board(request: PositionRequest):
-        if (manifest.get('release_version') == 7
+        if (manifest.get('release_version') in {7, 9}
                 and request.model_id in (CATALOGUE_IDS | {'evolutionary', 'evolutionary-gpu', 'move-guided'}) - models.keys()):
             raise HTTPException(410, 'This opponent is retired from live play. See /research')
         if request.model_id == 'rl':
@@ -246,6 +247,9 @@ def create_app(manifest_path=None, comparison_settings=None):
         async def work():
             try:
                 return await asyncio.to_thread(compare_position)
+            except VocabularyMiss as error:
+                raise HTTPException(422, detail={'code': 'policy_vocabulary_miss', 'message': str(error),
+                                                'model_id': request.model_id}) from error
             finally:
                 lock.release()
 
@@ -268,6 +272,9 @@ def create_app(manifest_path=None, comparison_settings=None):
                 return await asyncio.to_thread(
                     search.run, board
                 )
+            except VocabularyMiss as error:
+                raise HTTPException(422, detail={'code': 'policy_vocabulary_miss', 'message': str(error),
+                                                'model_id': request.model_id}) from error
             finally:
                 lock.release()
 

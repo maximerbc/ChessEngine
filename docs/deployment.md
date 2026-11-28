@@ -1,6 +1,8 @@
 # Railway deployment
 
-The owner handles pushes, merging, deployment, and repository visibility. Public-source preparation follows the separate [readiness audit](public-readiness.md); no deployment or paid activation is implied by these files.
+The owner intentionally made the repository public and authorized pushing the residual CNN replacement branch for review. The owner handles merging and deployment; do not change repository visibility. No deployment or paid activation is implied by these files.
+
+The current manifest v9 declares Classical, Augmented Supervised (default), and the residual Direct-Move CNN. The CNN uses NumPy inference without search; Classical and Augmented Supervised retain the shared 30,000-node / 3,000-ms ceiling. See the [replacement handoff](cnn-replacement-handoff.md) for evidence and rollback. The older manifest and GPU-study descriptions below are historical and do not override this lineup.
 
 The current GPU amendment keeps serving on CPU, with one API replica/one Uvicorn worker and no training dependencies. Existing manifest v3 remains supported. Future qualified `supervised-1m` and `evolutionary-gpu` artifacts use staged manifest v4 with explicit architecture, feature, search, checksums and evidence. Classical/current Supervised retain alpha-beta and exact release identities; current Supervised stays default. New models use CPU PUCT, report simulations separately from nodes, and retain the default 1,500-ms allowance. See [GPU operations](gpu-operations.md); do not deploy staged artifacts without the user's separate decision.
 
