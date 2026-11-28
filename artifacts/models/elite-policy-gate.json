@@ -1,12 +1,24 @@
 {
-  "checkpoint_sha256": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
-  "dataset_sha256": "093938622f8d8903020ee4afc25c23d787bd5f47607bc479f3f2eeec4d558d49",
-  "export_passed": true,
+  "schema": "human-residual-release-gate-v1",
+  "study": "cnn-generalization-20261126",
   "passed": true,
   "seed": 42,
-  "selections_sha256": "0cf8201795baa918cf808aa7bbb218152af58db69efd9ccbe3191a5b3bdd3cbd",
-  "validation_top1_difference_ci": [
-    0.19570059891769717,
-    0.20358967273143466
-  ]
+  "checkpoint_sha256": "152e473119eeb5a0a1ea71aa9d12b13a8372d09b0b3ab196e34982fd950693c1",
+  "dataset_sha256": "df76949641ffe15ef10b83920a32bac02538cda8584b32f8d8e2f748fb181c5e",
+  "vocabulary_sha256": "7e2201b2056f59019f67340ba5e343d46eeaf96eed1c4aac74cd9c6e6e7cde3a",
+  "selected_epoch": 18,
+  "selection": "validation-only",
+  "validation_winner": "candidate",
+  "final_test_positions": 100000,
+  "final_top1": 0.39401,
+  "final_top1_difference_95": [
+    0.12946610791817914,
+    0.136251972537943
+  ],
+  "reference_checkpoint_sha256": "48ca10fa80904684e4117e143632f09b22cb1f112a08adcad539d0ec858f170f",
+  "data_audit_passed": true,
+  "cpu_numpy_export_verified": true,
+  "chosen_moves_match": true,
+  "final_evidence_sha256": "b602e2037741aa3572bef0eed2d6d64e6bae2e2b7c40939e67c813657ffa04ec",
+  "parity_sha256": "7ae3800e283e946fc9d164321c288023a46571917f3dc1c942e294d8ce3b522a"
 }

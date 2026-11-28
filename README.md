@@ -10,7 +10,7 @@ A chess demo and experimental ML project exploring **position evaluation, move p
 | --- | --- | --- |
 | Classical | Handcrafted evaluation with iterative-deepening alpha-beta search | An interpretable baseline. |
 | Augmented Supervised — default | An MLP learns Stockfish position assessments; our alpha-beta engine chooses moves | Trained on 800,000 positions. Experimental; superior playing strength is not established. |
-| Direct-Move CNN | A CNN learns elite human moves and selects a legal move directly, without search | Validation/export gate passed for the fixed seed-42 representative. Move agreement is not playing strength. |
+| Direct-Move CNN | A compact residual CNN learns elite human moves and selects a legal move directly, without search | Fresh-test top-1/top-3/top-5 agreement: **39.40% / 66.47% / 78.20%**. Seed 42, validation-selected epoch 18. Move agreement is not playing strength. |
 
 The [release manifest](artifacts/models/manifest.json) pins both neural checkpoints and the default. Classical and Augmented Supervised share a ceiling of **30,000 nodes or 3 seconds**, whichever comes first. [Stockfish comparison](docs/position-comparison.md) is a separately identified reference; Stockfish never silently plays for our models. Gameplay does not train them.
 

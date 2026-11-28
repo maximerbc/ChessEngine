@@ -37,15 +37,15 @@
     },
     {
       "id": "elite-policy",
-      "study_id": "elite-pytorch-baseline-20261124",
-      "checkpoint_id": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687",
-      "representative": "Playable checkpoint: fixed seed 42, selected epoch 8 using validation cross-entropy."
+      "study_id": "cnn-generalization-20261126",
+      "checkpoint_id": "152e473119eeb5a0a1ea71aa9d12b13a8372d09b0b3ab196e34982fd950693c1",
+      "representative": "Playable residual checkpoint: seed 42, epoch 18 selected on validation; fresh final agreement 39.40% top-1."
     }
   ],
   "default_model": "supervised-1m",
   "released_models": {
     "supervised-1m": "1d1b3fa0d436d19be062c4ae782af29f455455d3e7a4038279aa45225d2dbbc2",
-    "elite-policy": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687"
+    "elite-policy": "152e473119eeb5a0a1ea71aa9d12b13a8372d09b0b3ab196e34982fd950693c1"
   },
   "studies": [
     {
@@ -214,6 +214,21 @@
       "group": "self-play"
     },
     {
+      "id": "cnn-generalization-20261126",
+      "title": "Residual CNN move prediction",
+      "level": "Completed one-seed study",
+      "result": "improvement",
+      "question": "Can validation selection, better inputs and a compact residual CNN improve move agreement?",
+      "takeaway": "39.40% top-1, 66.47% top-3 and 78.20% top-5 agreement on 100,000 fresh positions. The reference reproduction reached 26.11% top-1 on the same positions. Human-move agreement is not playing strength.",
+      "report": "/research/cnn-generalization-20261126/index.html",
+      "group": "moves",
+      "availability": "experimental playable",
+      "checkpoint_ids": {
+        "elite-policy": "152e473119eeb5a0a1ea71aa9d12b13a8372d09b0b3ab196e34982fd950693c1"
+      },
+      "source_evidence_sha256": "b602e2037741aa3572bef0eed2d6d64e6bae2e2b7c40939e67c813657ffa04ec"
+    },
+    {
       "id": "supervised-variants",
       "title": "Earlier supervised configurations",
       "level": "Archived supervised catalogue",
@@ -268,7 +283,7 @@
       "takeaway": "All three seeds exported successfully. Fixed representative: seed 42, selected epoch 8 by validation cross-entropy; agreement is not playing strength.",
       "report": "/research/elite-policy/index.html",
       "group": "moves",
-      "availability": "experimental playable",
+      "availability": "research only",
       "checkpoint_ids": {
         "elite-policy": "5e6deee52407776949178f846b97ed1b02d5af964328beb632b7361b6d4b7687"
       },
@@ -332,6 +347,10 @@
     "evolutionary/protocol.json": "12093de69fbaaea5e6ee852085b0eab0d759459b17a177ac41e1e7842e0a83b3",
     "gpu-value/index.html": "26e3663bb3180ffb656ef346140b4689e97e6a7941f85e385f3e538990a53408",
     "gpu-value/evidence.json": "1ebe04b843fcc256e45ee3937c8d4b0aa00fae0085c0c13a90c9e0954f034e5c",
+    "cnn-generalization-20261126/index.html": "88ec1973578da61f9cb324cacdd470fa0bf260a088ae2d2e23a7ff827705e185",
+    "cnn-generalization-20261126/evidence.json": "b602e2037741aa3572bef0eed2d6d64e6bae2e2b7c40939e67c813657ffa04ec",
+    "cnn-generalization-20261126/curves.svg": "b8bdeddc89aa99a131ac2f6c3fcf523a64542838402719b1d1239598518bf3b2",
+    "cnn-generalization-20261126/protocol.md": "6fa7f9ad721315cea2efdcfee9adb4f7b28f9f0c41f1601066510aad59f9fd0f",
     "supervised-variants/index.html": "d952a3004dfe1a23e5c7b903e88a1b30269feb3ff57ec1d12a0ebe714a5cd695",
     "supervised-variants/evidence.json": "bfce63e14df0de86aacfecbdd2c0c9af88a1044e1676245add164f4363429ca2",
     "supervised-variants/validation.json": "4ccc9adf9499185bca870645294736611de7776c3a7584840c8c971036e353cb",
@@ -339,7 +358,7 @@
     "supervised-180k-release/evidence.json": "b6920d2b738e4091acc4a8c0f74cf0ec538224cb93d72913ad4b6ff2a7857bb6",
     "supervised-180k-release/games.json": "0b5980cc4a20c0c8b1c84e59c0528d9b5637998825bc8095628b307c599af44c",
     "supervised-180k-release/protocol.json": "d606f21af2369c77ed7b382224ae9dce5b679cc759e845227d22aed0b4e268fa",
-    "elite-policy/index.html": "fdc4ab893fdaecbc2a92f2eb6e6e1b45f144c45979af193d1c40f3083241b81f",
+    "elite-policy/index.html": "a86c8eaceaf92b0c4f18056c3fd495950533b2196f90a519664679748edb03d2",
     "elite-policy/evidence.json": "b0e03880011506083ffadb3c1fdb9c2da9cfb72c62e4189baf4597cd926a9ae6",
     "elite-policy/curves.svg": "4aaa1f98a668a2fa31194c6904070b62bd2586ac8e48bf3439e5fdfdad3e5d7a",
     "stockfish-move-policy-1m-20261124/index.html": "7e1335fa0d194005df7da802237523bcd00beab7afccc71347377730398f56ce",

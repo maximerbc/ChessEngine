@@ -23,7 +23,7 @@ def test_report_publication_is_independent_of_failed_model_gate(tmp_path):
         if p.is_file()
     }
     rows = publish(tmp_path / "research")
-    assert len(rows) == 17
+    assert len(rows) == 18
     rank = next(r for r in rows if r["id"] == "move-ranking")
     assert rank["result"] == "inconclusive" and rank["availability"] == "local preview"
     assert json.load(open("docs/experiments/move-ranking/final-audit.json"))["release_eligible"] is False
@@ -162,6 +162,7 @@ def test_catalog_groups_and_checkpoint_provenance(tmp_path):
         assert study['checkpoint_ids'][approach['id']] == approach['checkpoint_id']
     for relative, checksum in catalog['assets'].items():
         assert digest(tmp_path / relative) == checksum
-    from chessengine.elite_policy import NumpyElitePolicy
-    policy = NumpyElitePolicy('artifacts/models/elite-policy.npz')
+    from chessengine.release_lineup import load_three_approaches
+    manifest = json.loads(Path('artifacts/models/manifest.json').read_text())
+    policy = load_three_approaches(manifest, Path('artifacts/models'))['elite-policy']['evaluator']
     assert policy.metadata['seed'] == 42

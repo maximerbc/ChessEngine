@@ -87,3 +87,7 @@ gitleaks-report*
 
 # Existing tracked research exports are preserved; new ones require review.
 /artifacts/research/**/*.npz
+
+# Owner-reviewed prior playable bundle for rollback and historical tests.
+!/artifacts/research/cnn-release-v7/elite-policy.npz
+!/artifacts/research/cnn-release-v7/supervised-1m.npz

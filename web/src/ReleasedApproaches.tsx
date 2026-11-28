@@ -26,9 +26,9 @@ export const releasedApproaches = [
     description:
       "Predicts a preferred legal move learned from elite human games. It chooses directly, without search. Playing strength is not established.",
     evaluation:
-      "A 13-plane CNN learns from 800,000 elite-game positions, with 100,000 validation and 100,000 held-out test examples. Its output ranks moves, not position values.",
+      "A compact residual CNN uses 21 player-relative state planes and 2,500,000 unique human-game training positions. Validation selected epoch 18; a fresh 100,000-position final set measured move agreement.",
     evidence:
-      "Trained on 800,000 elite-game positions. All three seeds passed export checks; the demo uses fixed seed 42, selected epoch 8. Human-move agreement does not establish playing strength.",
+      "Fresh final agreement: 39.40% top-1, 66.47% top-3 and 78.20% top-5. One seed (42), selected epoch 18. Human-move agreement does not establish playing strength.",
   },
 ] as const;
 
@@ -59,22 +59,22 @@ export function ResearchSummary({
   }, []);
   const approach = releasedApproach(id);
   if (!approach) return null;
-  const original = index?.studies?.find(
-    (study) =>
-      study.id ===
-      (id === "elite-policy"
-        ? "elite-pytorch-baseline-20261124"
-        : id === "supervised-1m"
-          ? "gpu-value"
-          : "original-study"),
+  const original = index?.studies?.find((study) =>
+    id === "elite-policy"
+      ? [
+          "elite-pytorch-baseline-20261124",
+          "cnn-generalization-20261126",
+        ].includes(study.id) && study.checkpoint_ids?.[id] === checkpoint
+      : study.id === (id === "supervised-1m" ? "gpu-value" : "original-study"),
   );
+  const residual = original?.id === "cnn-generalization-20261126";
   const matches =
     id === "handcrafted"
       ? checkpoint === "handcrafted-v1"
       : !!checkpoint && original?.checkpoint_ids?.[id] === checkpoint;
   const study = matches
     ? id === "elite-policy"
-      ? "elite-pytorch-baseline-20261124"
+      ? original?.id
       : id === "supervised-1m"
         ? "gpu-value"
         : "original-study"
@@ -85,7 +85,13 @@ export function ResearchSummary({
       aria-label={`${approach.name} research summary`}
     >
       <h3>Research summary</h3>
-      <p>{approach.evaluation}</p>
+      <p>
+        {id === "elite-policy" && !matches
+          ? "A human-move CNN predicts legal moves directly from elite games, without a position-value head or search."
+          : id === "elite-policy" && !residual
+            ? "The historical 13-plane CNN trained on 800,000 elite-game positions with separate validation and test games."
+            : approach.evaluation}
+      </p>
       <p>
         {id === "elite-policy"
           ? "This model chooses a legal move directly, without search. "
@@ -93,7 +99,11 @@ export function ResearchSummary({
         Playing here does not train the models.
       </p>
       <p>
-        {matches ? approach.evidence : "Evidence unavailable for this version"}
+        {matches
+          ? id === "elite-policy" && !residual
+            ? "Historical three-seed study; fixed seed 42 selected epoch 8. Human-move agreement does not establish playing strength."
+            : approach.evidence
+          : "Evidence unavailable for this version"}
       </p>
       <a
         href={study ? `/research?study=${study}` : "/research"}

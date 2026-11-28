@@ -1,8 +1,15 @@
 # ChessEngine project contract
 
+## Owner-confirmed public repository and CNN replacement (2026-11-28)
+
+- The repository is now public because the owner intentionally made it public. This is normal and supersedes earlier private-only wording. Publishing approved project code, inference weights and aggregate research evidence here is expected; do not request confirmation solely because the repository is public. Do not change its visibility.
+- Remote pushes require user authorization. For this change the owner explicitly authorized replacing the old playable CNN with the completed residual predictor, committing and pushing its branch, and opening a PR; the owner will merge into main. No automatic merge, deployment, paid compute or new training is authorized.
+- Release manifest v9 keeps Classical, Augmented Supervised (default) and Direct-Move CNN. The CNN uses the validation-selected seed-42 epoch-18 residual export, SHA-256 152e473119eeb5a0a1ea71aa9d12b13a8372d09b0b3ab196e34982fd950693c1, with its own data, final-test and NumPy parity evidence. Move agreement does not establish playing strength.
+- Keep v7 inference/history and its checkpoint evidence as an archive. Preserve full histories and automatic draw claims. Rank represented legal moves, expose the probability denominator, and fail explicitly if no legal move is represented. Runtime remains NumPy only.
+
 ## Public-readiness amendment (2026-11-25)
 
-- The user authorized preparing this repository for public visitors: audit files/history and accessible GitHub surfaces, simplify documentation, add contribution/security guidance and secret scanning, and preserve research evidence. This supersedes permanent-private wording for preparation only; the repository remains private until the owner changes it.
+- The user authorized preparing this repository for public visitors: audit files/history and accessible GitHub surfaces, simplify documentation, add contribution/security guidance and secret scanning, and preserve research evidence. At preparation time the repository remained private; the owner has since made it public, as recorded in the 2026-11-28 amendment.
 - The owner handles remote pushes and visibility. Do not rewrite history, remove private artifacts, rotate account credentials, deploy, train, or spend as part of cleanup. Report publication blockers and privacy choices explicitly; tracked weights become accessible with a public repository even if absent from the website.
 - Preserve manifest v7, checkpoint identities, Augmented Supervised default, direct-policy behavior, current search budgets, scientific gates and immutable protocols. Keep historical authorization text in dated evidence; it does not grant current execution permission.
 - Report the audited commit, available history/refs, scanner version, reviewed exceptions, hosted-surface coverage and limitations. Never equate a clean secret scan with complete publication clearance.
@@ -60,7 +67,7 @@
 
 ## Purpose and workflow
 - Demonstrate supervised learning, evolutionary learning, archived self-play research, careful experiments, and a polished chess demo for master's applications. Playing strength and positive RL results are not promised.
-- Prepare for public release under the public-readiness amendment; visibility stays private until the owner changes it. The owner handles pushes, review and merging. Historical review batches remain documented below.
+- The owner intentionally made the repository public. Publishing approved project code, inference weights and aggregate evidence here is normal. Remote pushes require user authorization; the owner handles merging and visibility. Historical review batches remain documented below.
 - Implement autonomously, explain mathematics and evidence at milestones, and minimize questions. Ask only for consequential scope changes, identity/account access, or costs outside authorization.
 - Historical paid spend ceiling was C$50 equivalent with 20% contingency. New GPU training has an unset budget pending forecast and user decision; existing hosting still requires explicit approval. Local Apple Silicon/8 GB development remains supported. No paid resources are provisioned implicitly.
 

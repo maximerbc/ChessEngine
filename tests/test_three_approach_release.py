@@ -60,7 +60,7 @@ def test_v7_cannot_reuse_catalogue_version_or_escape_package(tmp_path):
     directory = tmp_path / 'models'
     shutil.copytree('artifacts/models', directory)
     manifest = json.loads((directory / 'manifest.json').read_text())
-    assert manifest['release_version'] == 7
+    assert manifest['release_version'] in {7, 9}
     changed = copy.deepcopy(manifest)
     changed['release_version'] = 6
     with pytest.raises(ValueError, match='v7'):
